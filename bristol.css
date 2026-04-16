@@ -1,0 +1,370 @@
+/* ==============================================
+   BRISTOL SHOES - Stylesheet
+   
+   So basically, ito yung file na nagpapa-ganda
+   ng website. Kung wala to, papangit lahat.
+   
+   Think of it like this:
+   HTML = skeleton ng website
+   CSS  = makeup at outfit niya
+   
+   Lahat ng colors used dito:
+   #1B2A4A = Navy Blue (main color natin)
+   #111D35 = Dark Navy (footer lang)
+   #A8C0E0 = Light Blue (accent/highlight)
+   #F4F6FA = Sobrang light gray (background)
+   #D8E0EC = Border color (yung linya sa paligid ng cards)
+   ============================================== */
+
+
+/* -------- Fonts --------
+   Kinukuha natin to from Google, para di default Arial
+   yung font ang boring kasi pag default yung font tanga kanalang siguro kung gusto moyon haha*/
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap');
+
+
+/* -------- Reset --------
+   Tinatanggal yung default na spacing ng browser
+   kasi magulo siya pag di mo inalis syempre */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+/* -------- Body --------
+   Yung buong page mismo, ito yung base settings btw */
+body {
+    font-family: 'Inter', sans-serif;  /* modern na font */
+    background: #F4F6FA;               /* super light gray bg */
+    color: #222;                        /* dark na text */
+    line-height: 1.6;                  /* para di siksikan yung lines */
+}
+
+/* Basic stuff walang underline sa links, walang bullets sa lists */
+img { max-width: 100%; display: block; }
+a   { text-decoration: none; color: inherit; }
+ul  { list-style: none; }
+
+
+
+/* ==============================================
+   WRAP / CONTAINER
+   
+   Ito yung parang invisible na box na nagho-hold
+   ng content. Ginagamit siya sa LAHAT ng sections
+   para centered at di nag-sstretch sa buong screen.
+   ============================================== */
+
+.wrap {
+    max-width: 1100px;  /* di lalampas sa 1100px */
+    margin: 0 auto;     /* auto kaliwa-kanan = centered siya */
+    padding: 0 20px;    /* konting space sa sides */
+}
+
+/* Para i-center ang text */
+.center { text-align: center; margin-bottom: 30px; }
+
+
+
+/* ==============================================
+   NAVBAR
+   
+   Yung white bar sa taas — logo sa kaliwa, 
+   navigation links sa kanan. 
+   
+   "display: flex" lang naman ginagamit dito — 
+   sinasabi niya sa browser na "ilagay mo silang 
+   magkatabi, wag mo i-stack pababa"
+   ============================================== */
+
+nav {
+    background: white;
+    border-bottom: 2px solid #1B2A4A; /* navy line sa baba */
+    padding: 14px 0;
+}
+
+/* flex = logo sa kaliwa, links sa kanan */
+nav .wrap {
+    display: flex;
+    justify-content: space-between; /* tulak sa magkabilang side */
+    align-items: center;            /* aligned sa gitna */
+}
+
+/* Yung logo area — bilog na "B" at text na magkatabi */
+.logo { display: flex; align-items: center; gap: 10px; }
+
+/* Navy circle na may "B" sa loob */
+.logo-icon {
+    width: 42px; height: 42px;
+    background: #1B2A4A;
+    border-radius: 50%;  /* ito yung gumigawa sa kanyang bilog */
+    color: white; font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* Logo text at subtext */
+.logo-name { font-size: 16px; color: #1B2A4A; text-transform: uppercase; }
+.logo-sub  { font-size: 9px; color: #999; display: block; }
+
+/* Nav links — HOME ABOUT PRODUCTS CONTACT */
+.nav-links   { display: flex; gap: 24px; }
+.nav-links a { font-size: 13px; color: #1B2A4A; text-transform: uppercase; }
+
+/* Kung nasa page ka na, nag-turn light blue yung link */
+.nav-links a.active { color: #A8C0E0; }
+
+
+
+/* ==============================================
+   HERO
+   
+   Yung MALAKING navy banner sa homepage.
+   Text sa left, shoe photo sa right.
+   
+   Pag sinabing "flex: 1" sa pareho, equal sila ng space
+   — fifty-fifty ganun.
+   ============================================== */
+
+.hero {
+    background: #1B2A4A;
+    color: white;
+    padding: 80px 0;
+}
+
+.hero .wrap { display: flex; align-items: center; gap: 50px; }
+.hero-text  { flex: 1; }
+.hero-img   { flex: 1; }
+.hero-img img { width: 100%; height: 380px; object-fit: cover; object-position: center 57%; border-radius: 12px; }
+
+/* Yung maliit na label sa taas like "✦ Handcrafted in Marikina" */
+.hero-text small {
+    font-size: 11px; color: #A8C0E0;
+    display: block; margin-bottom: 14px;
+}
+
+/* Yung title na sobrang laki */
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; margin-bottom: 16px;
+}
+
+/* Yung italic word like "Timeless"  light blue siya */
+.hero-text h1 em { color: #A8C0E0; }
+
+/* Paragraph sa hero  medyo transparent para soft */
+.hero-text p { color: rgba(255,255,255,0.8); margin-bottom: 24px; }
+
+/* Buttons na magkatabi */
+.hero-btns { display: flex; gap: 14px; }
+
+
+
+/* ==============================================
+   PAGE HEADER
+   
+   Yung mini navy banner sa About, Products, Contact.
+   Parang hero pero mas maliit  title lang at subtitle.
+   ============================================== */
+
+.page-header {
+    background: #1B2A4A; color: white;
+    padding: 50px 0; text-align: center;
+}
+
+.page-header h1    { font-family: 'Playfair Display', serif; font-size: 36px; }
+.page-header h1 em { color: #A8C0E0; }
+.page-header p     { color: rgba(255,255,255,0.7); margin-top: 8px; }
+
+
+
+/* ==============================================
+   SECTIONS
+   
+   Tatlong klase lang naman:
+   - .section       = default (light gray bg ng body)
+   - .section-white = puting background
+   - .section-navy  = dark navy (pang CTA or stats)
+   ============================================== */
+
+.section       { padding: 60px 0; }
+.section-white { padding: 60px 0; background: white; }
+.section-navy  { padding: 60px 0; background: #1B2A4A; color: white; text-align: center; }
+
+.section-navy h2 { color: white; }
+.section-navy p  { color: rgba(255,255,255,0.75); margin-bottom: 18px; }
+
+
+
+/* ==============================================
+   HEADINGS
+   
+   Lahat ng h2 sa website — Playfair font siya at navy blue.
+   Yung italic word (like "Finest") nag-turn light blue.
+   ============================================== */
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; color: #1B2A4A; margin-bottom: 12px;
+}
+
+h2 em { color: #A8C0E0; }
+
+
+
+/* ==============================================
+   TWO-COLUMN LAYOUT
+   
+   Image sa isang side, text sa isang side.
+   Flex lang din magkatabi, equal space.
+   ============================================== */
+
+.two-col     { display: flex; align-items: center; gap: 40px; }
+.two-col .col { flex: 1; }
+.two-col img { width: 100%; height: 320px; object-fit: cover; border-radius: 5%; }
+.two-col p   { color: #555; margin-bottom: 14px; }
+
+
+
+/* ==============================================
+   BUTTONS
+   
+   .btn = yung solid navy button
+   .btn-outline = yung transparent na may white border
+   ============================================== */
+
+.btn {
+    display: inline-block; padding: 11px 26px;
+    background: #1B2A4A; color: white;
+    font-size: 13px; border: 2px solid #1B2A4A; cursor: pointer;
+}
+
+.btn-outline {
+    display: inline-block; padding: 11px 26px;
+    background: transparent; color: white;
+    font-size: 13px; border: 2px solid white; cursor: pointer;
+}
+
+
+
+/* ==============================================
+   CARDS
+   
+   Yung tatlong white boxes na magkakatabi may emoji,
+   title, at short description. Ginagamit sa "Crafted  
+   with Purpose" (Home) at "What We Stand For" (About).
+   ============================================== */
+
+.cards    { display: flex; gap: 20px; margin-top: 30px; }
+.card     { flex: 1; background: white; border: 1px solid #D8E0EC; padding: 24px; }
+.card span { font-size: 28px; display: block; margin-bottom: 10px; }
+.card h3  { font-size: 18px; color: #1B2A4A; margin-bottom: 8px; }
+.card p   { font-size: 14px; color: #555; }
+
+
+
+/* ==============================================
+   PRODUCT CARDS
+   
+   Yung shoe cards sa Products page may image sa taas
+   tapos name at price sa baba. Tatlo magkakatabi.
+   ============================================== */
+
+.products    { display: flex; gap: 20px; margin-top: 30px; }
+.product     { flex: 1; background: white; border: 1px solid #D8E0EC; }
+.product img { width: 100%; height: 240px; object-fit: cover; }
+
+.product-info       { padding: 14px; }
+.product-info small { font-size: 11px; color: #A8C0E0; text-transform: uppercase; }
+.product-info h3    { font-size: 16px; color: #1B2A4A; margin: 4px 0; }
+.product-info strong { font-size: 15px; color: #1B2A4A; }
+
+
+
+/* ==============================================
+   STATS
+   
+   Sa About page yung malaking numbers
+   like "40+" and "200+" na naka-light blue.
+   ============================================== */
+
+.stats    { display: flex; gap: 20px; margin-top: 30px; }
+.stat     { flex: 1; text-align: center; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 46px; color: #A8C0E0; display: block; }
+
+
+
+/* ==============================================
+   CONTACT PAGE
+   
+   Form sa kaliwa, store info sa kanan flex din.
+   Yung form may mga input fields (name, email, etc.)
+   Yung info may mga emoji icons na magkatabi ng text.
+   ============================================== */
+
+.contact-row       { display: flex; gap: 50px; }
+.contact-row > div { flex: 1; }
+.contact-row h3    { font-family: 'Playfair Display', serif; font-size: 22px; color: #1B2A4A; margin-bottom: 18px; }
+
+/* Mga form fields */
+.form-group          { margin-bottom: 14px; }
+.form-group label    { display: block; font-size: 12px; color: #555; margin-bottom: 5px; }
+.form-group input,
+.form-group textarea { width: 100%; padding: 10px; border: 1px solid #D8E0EC; background: #F4F6FA; font-family: 'Inter', sans-serif; font-size: 14px; }
+.form-group textarea { height: 120px; }
+
+/* Info items emoji icon at text na magkatabi */
+.info-item { display: flex; gap: 12px; margin-bottom: 18px; }
+.info-icon { width: 38px; height: 38px; background: #1B2A4A; color: white; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+.info-item h4 { font-size: 13px; color: #1B2A4A; }
+.info-item p  { font-size: 13px; color: #555; }
+
+/* Google Map nakalagay to sa about navbar natin btw */
+.map        { margin-top: 30px; height: 300px; border: 2px solid #D8E0EC; }
+.map iframe { width: 100%; height: 100%; border: none; }
+
+
+
+/* ==============================================
+   FOOTER
+   
+   Yung very bottom ng every page super dark navy.
+   3 columns: logo (mas wide), quick links, contact.
+   
+   flex: 2 sa first column = mas malaki siya
+   flex: 1 sa iba = regular size
+   ============================================== */
+
+footer { background: #111D35; color: white; padding: 44px 0 20px; }
+
+.footer-row  { display: flex; gap: 36px; padding-bottom: 24px; margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-wide { flex: 2; }
+.footer-col  { flex: 1; }
+
+footer .logo-name  { color: white; }
+footer .logo-sub   { color: #A8C0E0; }
+.footer-tagline    { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 10px; }
+
+.footer-col h4     { font-size: 11px; color: #A8C0E0; margin-bottom: 12px; text-transform: uppercase; }
+.footer-col li     { margin-bottom: 6px; }
+.footer-col a      { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+.footer-contact p      { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+.footer-contact strong { color: #A8C0E0; }
+.footer-bottom         { text-align: center; font-size: 12px; color: rgba(255,255,255,0.3); }
+
+
+
+/* ==============================================
+   MOBILE
+   
+   Pag maliit na yung screen (like phone or tablet),
+   lahat ng magkakatabi nag-stack na pababa instead.
+   
+   "flex-direction: column" = from → to ↓
+   ============================================== */
+
+@media (max-width: 768px) {
+    .hero .wrap, .two-col, .cards, .products,
+    .contact-row, .footer-row, .stats,
+    nav .wrap, .hero-btns { flex-direction: column; }
+
+    .hero-text h1 { font-size: 30px; }
+}
